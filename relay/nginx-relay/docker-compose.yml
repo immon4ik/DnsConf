@@ -1,6 +1,6 @@
 services:
   nginx-relay:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     container_name: ${CONTAINER_NAME:-dns-relay}
     restart: unless-stopped
     ports:

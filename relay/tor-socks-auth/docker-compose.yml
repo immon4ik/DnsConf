@@ -1,0 +1,44 @@
+services:
+  tor:
+    image: peterdavehello/tor-socks-proxy:latest
+    container_name: tor-socks-proxy-9557
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${LOCAL_TOR_PORT:-9557}:9050/tcp"
+    volumes:
+      - /opt/tor-9557/data:/var/lib/tor
+      - /opt/tor-9557/torrc:/etc/tor/torrc:ro
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 9050 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    mem_limit: 512m
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
+  socks-auth:
+    image: gogost/gost:3.3.3@sha256:f266f957c6e4f8d433ed23202a5745fa4969d08f3f0ef034fb9357345e16ad67
+    container_name: tor-socks-auth-9557
+    restart: unless-stopped
+    network_mode: host
+    command: ["-C", "/etc/gost/config.json"]
+    volumes:
+      - /opt/tor-9557/auth/config.json:/etc/gost/config.json:ro
+    depends_on:
+      - tor
+    mem_limit: 128m
+    pids_limit: 64
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

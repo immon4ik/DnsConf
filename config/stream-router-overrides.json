@@ -1,0 +1,18 @@
+{
+  "ams": {
+    "reject_unknown": true,
+    "routes": {
+      "harbor.se.imm4.ru": "127.0.0.1:9444"
+    }
+  },
+  "pms": {
+    "reject_unknown": true,
+    "access_gate": {
+      "default": 1,
+      "addresses": {"94.102.125.105": 1, "94.159.110.110": 1},
+      "hosts": ["anchor.immon4ik.pro", "harbor.nl.imm4.ru"],
+      "upstream": "127.0.0.1:9444",
+      "denied_upstream": "127.0.0.1:65535"
+    }
+  }
+}

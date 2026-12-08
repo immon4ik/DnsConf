@@ -35,3 +35,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+__pycache__/
+*.py[cod]
+relay/tor-socks-auth/.env
+relay/tor-socks-auth/auth/

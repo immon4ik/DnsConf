@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh DNS relay egress guard if Docker bridge changes
+
+[Timer]
+OnBootSec=15s
+OnUnitActiveSec=1min
+AccuracySec=5s
+Unit=dns-relay-egress-guard.service
+
+[Install]
+WantedBy=timers.target

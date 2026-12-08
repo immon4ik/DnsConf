@@ -1,0 +1,11 @@
+[Unit]
+Description=Prevent DNS relay connections to local and private destinations
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/dns-relay-egress-guard
+TimeoutStartSec=20
+StandardOutput=journal
+StandardError=journal
